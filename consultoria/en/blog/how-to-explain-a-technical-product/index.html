@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to explain a technical product without losing precision · Ximena Aguirre</title>
+<meta name="description" content="Simplifying isn’t removing precision. It’s choosing who the sentence is about. A three-step method so people and AI search engines both get it.">
+<link rel="canonical" href="https://ximenaaguirrerdz-ctrl.github.io/consultoria/en/blog/how-to-explain-a-technical-product/"><link rel="alternate" hreflang="es" href="https://ximenaaguirrerdz-ctrl.github.io/consultoria/blog/como-explicar-un-producto-tecnico/"><link rel="alternate" hreflang="en" href="https://ximenaaguirrerdz-ctrl.github.io/consultoria/en/blog/how-to-explain-a-technical-product/"><link rel="alternate" hreflang="x-default" href="https://ximenaaguirrerdz-ctrl.github.io/consultoria/blog/como-explicar-un-producto-tecnico/">
+<meta name="author" content="Ximena Aguirre">
+<meta name="robots" content="index,follow,max-snippet:-1">
+<meta property="og:type" content="article"><meta property="og:title" content="How to explain a technical product without losing precision · Ximena Aguirre"><meta property="og:description" content="Simplifying isn’t removing precision. It’s choosing who the sentence is about. A three-step method so people and AI search engines both get it."><meta property="og:url" content="https://ximenaaguirrerdz-ctrl.github.io/consultoria/en/blog/how-to-explain-a-technical-product/"><meta property="og:locale" content="en_GB"><meta property="og:site_name" content="Ximena Aguirre">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400&display=swap">
+<style>:root{--cielo:#93C6EE;--papel:#F3F5F8;--tinta:#141619;--granada:#A9192A;--gris:#5B6168;--regla:#D9DDE2;--sans:"Instrument Sans",system-ui,sans-serif;--serif:"Instrument Serif",Georgia,serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--papel);color:var(--tinta);font-family:var(--sans);font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}.mono{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px clamp(16px,4vw,48px);border-bottom:1px solid var(--regla);background:#fff;position:sticky;top:0;z-index:2}
+.top a{text-decoration:none}.wm{font-size:17px;letter-spacing:-.02em}.wm em{font-family:var(--serif);font-style:italic}
+.pill{display:inline-block;background:var(--granada);color:#fff;border-radius:999px;padding:9px 16px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none}
+.hd{background:var(--cielo);padding:clamp(48px,8vw,110px) clamp(16px,4vw,48px) clamp(36px,5vw,64px)}
+.hd .in,.wrap{max-width:760px;margin:0 auto}
+.kick{color:var(--granada)}
+h1{font-weight:400;font-size:clamp(38px,6vw,72px);line-height:1;letter-spacing:-.04em;margin:18px 0 18px}
+h1 em{font-family:var(--serif);font-style:italic;letter-spacing:-.01em}
+.dek{font-family:var(--serif);font-size:clamp(22px,2.4vw,28px);line-height:1.2;margin:0 0 26px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--tinta);opacity:.8}
+.wrap{padding:44px clamp(16px,4vw,0px) 80px}
+.short{background:#fff;border:1px solid var(--regla);border-left:3px solid var(--granada);padding:22px 24px;margin:0 0 40px}
+.short ul{margin:10px 0 0;padding-left:18px}.short li{margin:6px 0;font-size:16.5px}
+h2{font-weight:400;font-size:clamp(26px,3vw,34px);line-height:1.1;letter-spacing:-.025em;margin:46px 0 14px}
+h3{font-family:var(--serif);font-style:italic;font-weight:400;font-size:26px;line-height:1.15;margin:30px 0 8px}
+p{margin:0 0 16px}ol,ul{padding-left:22px}li{margin:8px 0}.ex{color:var(--gris);font-size:15px}
+.faq{margin-top:54px;border-top:1px solid var(--tinta);padding-top:12px}
+.faq details{border-bottom:1px solid var(--regla);padding:14px 0}.faq summary{cursor:pointer;font-size:19px;letter-spacing:-.01em}.faq details p{margin:10px 0 0;color:var(--gris)}
+.src{margin-top:40px;font-size:15px;color:var(--gris)}.src ul{padding-left:18px}
+.next{margin-top:54px;padding:28px 0;border-top:1px solid var(--tinta);display:grid;gap:14px}
+.next a.p{text-decoration:none;font-size:22px;letter-spacing:-.02em;line-height:1.2}.next a.p:hover{font-family:var(--serif);font-style:italic;color:var(--granada)}
+.cta{background:var(--tinta);color:#fff;padding:44px clamp(16px,4vw,48px)}.cta .in{max-width:760px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px}
+.cta p{margin:0;font-size:clamp(22px,2.6vw,30px);letter-spacing:-.02em}.cta em{font-family:var(--serif)}
+.list a{display:grid;grid-template-columns:120px 1fr;gap:6px 24px;padding:26px 0;border-bottom:1px solid var(--regla);text-decoration:none}
+.list a:hover h2{font-family:var(--serif);font-style:italic}.list h2{margin:0;font-size:clamp(24px,3vw,32px)}.list p{grid-column:2;margin:0;color:var(--gris);font-size:16px}
+@media(max-width:600px){.list a{grid-template-columns:1fr}.list p{grid-column:1}}
+</style>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "How to explain a technical product without dumbing it down", "description": "Simplifying isn’t removing precision. It’s choosing who the sentence is about. A three-step method so people and AI search engines both get it.", "inLanguage": "en", "datePublished": "2026-11-26", "dateModified": "2026-11-26", "author": {"@type": "Person", "name": "Ximena Aguirre", "url": "https://ximenaaguirrerdz-ctrl.github.io/consultoria/", "sameAs": ["https://www.linkedin.com/in/ximena-aguirre-rodr%C3%ADguez-/"], "jobTitle": "Communications, PR and media relations consultant"}, "publisher": {"@type": "Person", "name": "Ximena Aguirre", "url": "https://ximenaaguirrerdz-ctrl.github.io/consultoria/", "sameAs": ["https://www.linkedin.com/in/ximena-aguirre-rodr%C3%ADguez-/"], "jobTitle": "Communications, PR and media relations consultant"}, "mainEntityOfPage": "https://ximenaaguirrerdz-ctrl.github.io/consultoria/en/blog/how-to-explain-a-technical-product/", "url": "https://ximenaaguirrerdz-ctrl.github.io/consultoria/en/blog/how-to-explain-a-technical-product/", "articleSection": "Messaging", "wordCount": 501, "citation": ["https://arxiv.org/abs/2311.09735"]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is GEO?", "acceptedAnswer": {"@type": "Answer", "text": "Generative Engine Optimization: preparing content so AI answer engines such as ChatGPT, Gemini, Perplexity or Claude understand it, use it and cite it."}}, {"@type": "Question", "name": "Does simplifying hurt SEO?", "acceptedAnswer": {"@type": "Answer", "text": "Not if you keep the technical term once and define it well. What doesn’t help, according to the GEO study, is repeating keywords."}}, {"@type": "Question", "name": "How long should the main sentence be?", "acceptedAnswer": {"@type": "Answer", "text": "Under fifteen words, with no terms the reader has to look up."}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Ximena Aguirre", "item": "https://ximenaaguirrerdz-ctrl.github.io/consultoria/"}, {"@type": "ListItem", "position": 2, "name": "Notes from the trade", "item": "https://ximenaaguirrerdz-ctrl.github.io/consultoria/en/blog/"}, {"@type": "ListItem", "position": 3, "name": "How to explain a technical product without dumbing it down", "item": "https://ximenaaguirrerdz-ctrl.github.io/consultoria/en/blog/how-to-explain-a-technical-product/"}]}]</script>
+</head>
+<body>
+<header class="top"><a class="wm" href="https://ximenaaguirrerdz-ctrl.github.io/consultoria/">Ximena <em>Aguirre</em></a><nav style="display:flex;gap:18px;align-items:center"><a class="mono" href="https://ximenaaguirrerdz-ctrl.github.io/consultoria/blog/como-explicar-un-producto-tecnico/" hreflang="es" lang="es">Español</a><a class="mono" href="https://ximenaaguirrerdz-ctrl.github.io/consultoria/en/blog/">Notes</a><a class="pill" href="https://ximenaaguirrerdz-ctrl.github.io/consultoria/#m-contacto">Let’s talk</a></nav></header>
+<header class="hd"><div class="in"><a class="mono" href="https://ximenaaguirrerdz-ctrl.github.io/consultoria/en/blog/" style="text-decoration:none">( Notes from the trade )</a> <span class="mono kick">· Messaging</span>
+<h1>How to explain a technical product without dumbing it down</h1><p class="dek">Sentences that are understood the first time and are still exact.</p>
+<div class="meta mono"><span>By <a href="https://www.linkedin.com/in/ximena-aguirre-rodr%C3%ADguez-/" rel="author">Ximena Aguirre</a></span><span><time datetime="2026-11-26">26 Nov 2026</time></span><span>3 min read</span></div></div></header>
+<main class="wrap"><article><aside class="short"><span class="mono kick">( In short )</span><ul><li>Simplifying isn’t removing precision. It’s changing the subject of the sentence: from what your product does to what happens to the person.</li><li>One clear sentence, one fact that proves it, and the technical term once, defined.</li><li>In the academic study that coined GEO (KDD 2024), citing sources, adding quotations and adding statistics raised visibility in AI answers by up to 40%. Keyword stuffing didn’t help.</li></ul></aside>
+<h2>The problem isn’t jargon. It’s the subject.</h2>
+<p>“We are an open finance infrastructure that connects financial institutions through APIs.” It’s accurate and nobody remembers it. The subject is the company. Swap it for the person and you get the sentence people actually repeat: “Get a loan without taking paperwork to the bank.” <span class="ex">(Illustrative example.)</span></p>
+<p>The second one isn’t less precise. It’s precise about something else: what changes in someone’s life. Your client’s technical team needs the first one. Everyone else needs the second: the journalist, the investor, the buyer who isn’t in the meeting, and the AI that’s going to summarise who you are.</p>
+<h2>Three steps I use</h2>
+<h3>1. The person’s sentence</h3>
+<p>Write what someone can do because of you, in under fifteen words, with no term they’d have to look up. If you can’t, it’s not a writing problem. You don’t know who it’s for yet.</p>
+<h3>2. The fact that holds it up</h3>
+<p>A clear sentence with no proof sounds like a slogan. Put a number, a case or a source next to it. In the study that coined GEO (Aggarwal et al., KDD 2024), the changes that most improved a text’s visibility in generated answers were citing sources, adding quotations and adding statistics, with gains of up to 40%. Stuffing the text with keywords did little or nothing.</p>
+<h3>3. The technical term, once and defined</h3>
+<p>Don’t hide it. People who know the field will search for it, and AI uses it to work out which category you belong to. Use it once, after the clear sentence, with its definition on the same line: “We do it with open finance: financial data the user chooses to share, with their consent.”</p>
+<h2>Signs you’ve oversimplified</h2>
+<ul>
+<li>The sentence would work just as well for your competitor.</li>
+<li>The fact has disappeared.</li>
+<li>You swapped an exact term for a metaphor nobody uses.</li>
+<li>Your technical team reads it and says that’s not what you do.</li>
+</ul>
+<h2>It’s not just for tech</h2>
+<p>The method works the same way for a public programme (“Renew your licence from your phone, no queue”), an internal change (“What changes for you on Monday, and why”) or an investment product (“Invest in property without buying a whole building”). It’s always the same: the person, the proof, and the exact word.</p><section class="faq"><span class="mono kick">( FAQ )</span><details><summary>What is GEO?</summary><p>Generative Engine Optimization: preparing content so AI answer engines such as ChatGPT, Gemini, Perplexity or Claude understand it, use it and cite it.</p></details><details><summary>Does simplifying hurt SEO?</summary><p>Not if you keep the technical term once and define it well. What doesn’t help, according to the GEO study, is repeating keywords.</p></details><details><summary>How long should the main sentence be?</summary><p>Under fifteen words, with no terms the reader has to look up.</p></details></section><section class="src"><span class="mono">( Sources )</span><ul><li><a href="https://arxiv.org/abs/2311.09735" target="_blank" rel="noopener">Aggarwal et al., “GEO: Generative Engine Optimization”, KDD 2024</a></li></ul></section></article><nav class="next"><span class="mono">( Keep reading )</span><a class="p" href="https://ximenaaguirrerdz-ctrl.github.io/consultoria/en/blog/what-a-journalist-checks-before-opening-your-press-release/">What a journalist checks before opening your press release →</a><a class="p" href="https://ximenaaguirrerdz-ctrl.github.io/consultoria/en/blog/earned-owned-paid-on-a-tight-budget/">Earned, owned and paid when the budget won’t stretch →</a></nav></main>
+<section class="cta"><div class="in"><p>Got something to say and <em>not sure where to start?</em></p><a class="pill" href="https://ximenaaguirrerdz-ctrl.github.io/consultoria/#m-contacto">Let’s talk</a></div></section>
+</body>
+</html>
