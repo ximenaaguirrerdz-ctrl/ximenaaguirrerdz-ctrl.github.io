@@ -817,7 +817,7 @@ const notFound = layout({
 });
 
 const pages = new Map([
-  ['index.html', home],
+  // index.html (home) is now a hand-built page (Spanish, Cielo abierto design); do not regenerate it here.
   ['work/index.html', work],
   ['case-studies/index.html', caseStudies],
   ['playbooks/index.html', playbooks],

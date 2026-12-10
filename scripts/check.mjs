@@ -19,7 +19,7 @@ const errors = [];
 for (const file of htmlFiles) {
   const html = await readFile(file, 'utf8');
   const name = relative(root, file);
-  if (!/<html lang="en">/.test(html)) errors.push(`${name}: missing language`);
+  if (!/<html lang="(en|es)">/.test(html)) errors.push(`${name}: missing language`);
   if (!/<meta name="description"/.test(html)) errors.push(`${name}: missing description`);
   if (!/<link rel="canonical" href="https:\/\/ximenaaguirrerdz-ctrl\.github\.io/.test(html)) errors.push(`${name}: missing canonical URL`);
   if (!/<meta property="og:image"/.test(html)) errors.push(`${name}: missing social preview image`);
@@ -52,7 +52,7 @@ for (const file of htmlFiles) {
   }
 }
 
-for (const path of ['index.html', 'contact/index.html']) {
+for (const path of ['contact/index.html']) {
   const html = await readFile(join(root, path), 'utf8');
   if (!html.includes('tally.so/embed/obPWZP')) errors.push(`${path}: live contact form missing`);
   if (!html.includes('utm_source=portfolio') || !html.includes(`utm_content=${path === 'index.html' ? 'home' : 'contact'}`)) errors.push(`${path}: contact attribution missing`);

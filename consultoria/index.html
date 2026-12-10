@@ -619,6 +619,14 @@ img{max-width:100%;display:block}
 
 .review{display:none!important}
 </style>
+<style>/* cielo de noche: texto claro sobre navy */
+.sky-night .hero,.sky-night .contact{color:#EEF2F8}
+.sky-night .skyfb{background:radial-gradient(120% 90% at 50% 50%,#2A3B66,#1A2850 70%,#15213F)}
+.sky-night .hero .lang{border-color:#EEF2F8}.sky-night .hero .lang button{color:#EEF2F8}.sky-night .hero .lang button[aria-pressed=true]{background:#EEF2F8;color:#141619}
+.sky-night .hero .pill:not(.solid):hover,.sky-night .contact .pill:not(.solid):hover{background:#EEF2F8;color:#141619;border-color:#EEF2F8}
+</style>
+<script src="/assets/js/sky-time.js"></script>
+
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <symbol id="g-x" viewBox="0 0 48 48" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M10 10 L38 38"/><path d="M38 10 L10 38"/></symbol>
@@ -1337,7 +1345,7 @@ if('IntersectionObserver' in window&&!reduce){
 /* Cielo: nubes difusas en WebGL, con respaldo en CSS */
 (function(){
  const VS='attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
- const FS=`precision mediump float;uniform vec2 r;uniform float t;uniform float sd;uniform vec2 m;
+ const FS=`precision mediump float;uniform vec2 r;uniform float t;uniform float sd;uniform vec2 m;uniform vec3 ka;uniform vec3 kb;uniform vec3 kc;uniform vec4 ks;uniform float kn;
  float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
  float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),f.x),f.y);}
  float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return v;}
@@ -1348,11 +1356,11 @@ if('IntersectionObserver' in window&&!reduce){
   vec2 mm=m;mm.x*=r.x/r.y;float md=smoothstep(.55,0.,distance(p,mm));
   float cl=fbm(ps*1.5+1.8*q+vec2(tt*2.,sd)+md*.12);
   cl=smoothstep(.45,.80,cl);
-  vec3 blue=mix(vec3(.47,.71,.91),vec3(.64,.82,.96),c);
-  vec3 cc=mix(vec3(.93,.96,1.),vec3(1.),smoothstep(.3,.7,q.x));
+  vec3 blue=mix(ka,kb,c);
+  vec3 cc=mix(kc*vec3(.93,.96,1.),kc,smoothstep(.3,.7,q.x));
   vec3 col=mix(blue,cc,cl*.9);
   float v=smoothstep(1.15,.25,distance(uv,vec2(.5)));col=mix(col*vec3(.86,.93,1.),col,v);
-  gl_FragColor=vec4(col,1.);}`;
+  float sg=smoothstep(1.05,0.,distance(uv,vec2(.84,1.04)));col=mix(col,ks.rgb,sg*ks.a);float st=step(.9972,h(floor(gl_FragCoord.xy)))*kn*(1.-cl)*smoothstep(.15,.9,uv.y);col+=st*.55;gl_FragColor=vec4(col,1.);}`;
  document.querySelectorAll('canvas[data-sky]').forEach((cv,idx)=>{
   let gl=null;try{gl=cv.getContext('webgl',{antialias:false,premultipliedAlpha:false,preserveDrawingBuffer:true});}catch(e){}
   if(!gl)return;
@@ -1361,13 +1369,13 @@ if('IntersectionObserver' in window&&!reduce){
   const pr=gl.createProgram();gl.attachShader(pr,vs);gl.attachShader(pr,fs);gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return;gl.useProgram(pr);
   const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
   const al=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(al);gl.vertexAttribPointer(al,2,gl.FLOAT,false,0,0);
-  const uR=gl.getUniformLocation(pr,'r'),uT=gl.getUniformLocation(pr,'t'),uS=gl.getUniformLocation(pr,'sd'),uM=gl.getUniformLocation(pr,'m');
+  const uR=gl.getUniformLocation(pr,'r'),uT=gl.getUniformLocation(pr,'t'),uS=gl.getUniformLocation(pr,'sd'),uM=gl.getUniformLocation(pr,'m');const uK=window.skyUniforms?window.skyUniforms(gl,pr):function(){};
   cv.classList.add('ok');
   let mx=.5,my=.5,tmx=.5,tmy=.5;const sec=cv.parentElement;
   sec.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();tmx=(e.clientX-r.left)/r.width;tmy=1-(e.clientY-r.top)/r.height;},{passive:true});
   function size(){const r=cv.getBoundingClientRect();const sc=.55;cv.width=Math.max(1,Math.round(r.width*sc));cv.height=Math.max(1,Math.round(r.height*sc));gl.viewport(0,0,cv.width,cv.height);}
   const t0=performance.now()-(idx?40000:12000);
-  function draw(now){mx+=(tmx-mx)*.04;my+=(tmy-my)*.04;gl.uniform2f(uR,cv.width,cv.height);gl.uniform1f(uT,reduce?20:(now-t0)/1000);gl.uniform1f(uS,idx?3.7:1.2);gl.uniform2f(uM,mx,my);gl.drawArrays(gl.TRIANGLES,0,3);}
+  function draw(now){mx+=(tmx-mx)*.04;my+=(tmy-my)*.04;gl.uniform2f(uR,cv.width,cv.height);gl.uniform1f(uT,reduce?20:(now-t0)/1000);gl.uniform1f(uS,idx?3.7:1.2);gl.uniform2f(uM,mx,my);uK();gl.drawArrays(gl.TRIANGLES,0,3);}
   let raf=null,vis=true;function loop(nw){draw(nw);raf=(!reduce&&vis)?requestAnimationFrame(loop):null;}
   new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis&&!raf){size();raf=requestAnimationFrame(loop);}}).observe(cv);
   window.addEventListener('resize',()=>{size();draw(performance.now());});
