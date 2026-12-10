@@ -621,11 +621,11 @@ img{max-width:100%;display:block}
 </style>
 <style>/* cielo de noche: texto claro sobre navy */
 .sky-night .hero,.sky-night .contact{color:#EEF2F8}
-.sky-night .skyfb{background:radial-gradient(120% 90% at 50% 50%,#2A3B66,#1A2850 70%,#15213F)}
+.sky-night .skyfb{background:radial-gradient(120% 90% at 50% 50%,#5C6E95,#495C86 70%,#41537C)}
 .sky-night .hero .lang{border-color:#EEF2F8}.sky-night .hero .lang button{color:#EEF2F8}.sky-night .hero .lang button[aria-pressed=true]{background:#EEF2F8;color:#141619}
 .sky-night .hero .pill:not(.solid):hover,.sky-night .contact .pill:not(.solid):hover{background:#EEF2F8;color:#141619;border-color:#EEF2F8}
 </style>
-<script src="/assets/js/sky-time.js"></script>
+<script src="/assets/js/sky-time.js?v=2"></script>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
@@ -1360,7 +1360,7 @@ if('IntersectionObserver' in window&&!reduce){
   vec3 cc=mix(kc*vec3(.93,.96,1.),kc,smoothstep(.3,.7,q.x));
   vec3 col=mix(blue,cc,cl*.9);
   float v=smoothstep(1.15,.25,distance(uv,vec2(.5)));col=mix(col*vec3(.86,.93,1.),col,v);
-  float sg=smoothstep(1.05,0.,distance(uv,vec2(.84,1.04)));col=mix(col,ks.rgb,sg*ks.a);float st=step(.9972,h(floor(gl_FragCoord.xy)))*kn*(1.-cl)*smoothstep(.15,.9,uv.y);col+=st*.55;gl_FragColor=vec4(col,1.);}`;
+  float sg=smoothstep(1.05,0.,distance(uv,vec2(.84,1.04)));col=mix(col,ks.rgb,sg*ks.a);gl_FragColor=vec4(col,1.);}`;
  document.querySelectorAll('canvas[data-sky]').forEach((cv,idx)=>{
   let gl=null;try{gl=cv.getContext('webgl',{antialias:false,premultipliedAlpha:false,preserveDrawingBuffer:true});}catch(e){}
   if(!gl)return;
